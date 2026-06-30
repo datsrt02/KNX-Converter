@@ -1,0 +1,6 @@
+{
+  "name": "KNX Address",
+  "description": "Convert between KNX 3-level group addresses and hexadecimal values",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
