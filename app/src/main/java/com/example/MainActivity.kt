@@ -128,8 +128,7 @@ class MainActivity : ComponentActivity() {
                         val currentTab by viewModel.currentTab.collectAsState()
                         when (currentTab) {
                             UiTab.Convert -> ConverterScreen(viewModel = viewModel)
-                            UiTab.History -> HistoryScreen(viewModel = viewModel)
-                            UiTab.Info -> InfoScreen()
+                            else -> InfoScreen()
                         }
                     }
                 }
@@ -288,33 +287,7 @@ fun ConverterScreen(viewModel: KnxViewModel) {
                         onDone = {
                             keyboardController?.hide()
                             focusManager.clearFocus()
-                            viewModel.triggerKnxToHex()
                         }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Button(
-                    onClick = {
-                        keyboardController?.hide()
-                        focusManager.clearFocus()
-                        viewModel.triggerKnxToHex()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("convert_knx_to_hex_button"),
-                    colors = ButtonDefaults.buttonColors(containerColor = SleekPrimary),
-                    shape = RoundedCornerShape(16.dp),
-                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
-                ) {
-                    Icon(imageVector = Icons.Default.Refresh, contentDescription = "Convert")
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Quy đổi sang Hex",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
                     )
                 }
             }
@@ -327,10 +300,6 @@ fun ConverterScreen(viewModel: KnxViewModel) {
                 .size(48.dp)
                 .shadow(6.dp, CircleShape)
                 .background(SleekPrimary, CircleShape)
-                .clickable {
-                    // Check which direction was updated most recently or convert both
-                    viewModel.triggerKnxToHex()
-                }
                 .testTag("swap_directions_button"),
             contentAlignment = Alignment.Center
         ) {
@@ -439,7 +408,6 @@ fun ConverterScreen(viewModel: KnxViewModel) {
                                 onDone = {
                                     keyboardController?.hide()
                                     focusManager.clearFocus()
-                                    viewModel.triggerHexToKnx()
                                 }
                             )
                         )
@@ -452,31 +420,6 @@ fun ConverterScreen(viewModel: KnxViewModel) {
                             color = SleekMuted
                         )
                     }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Button(
-                    onClick = {
-                        keyboardController?.hide()
-                        focusManager.clearFocus()
-                        viewModel.triggerHexToKnx()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("convert_hex_to_knx_button"),
-                    colors = ButtonDefaults.buttonColors(containerColor = SleekPrimary),
-                    shape = RoundedCornerShape(16.dp),
-                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
-                ) {
-                    Icon(imageVector = Icons.Default.Refresh, contentDescription = "Convert")
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Quy đổi sang KNX",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
-                    )
                 }
             }
         }
@@ -1098,16 +1041,6 @@ fun KnxBottomNavigation(viewModel: KnxViewModel) {
                 selected = currentTab is UiTab.Convert,
                 testTag = "convert_tab_button",
                 onClick = { viewModel.selectTab(UiTab.Convert) }
-            )
-
-            // Tab 2: History
-            BottomNavItem(
-                icon = Icons.Default.List,
-                label = "Lịch sử",
-                selected = currentTab is UiTab.History,
-                badgeCount = if (history.isNotEmpty()) history.size else null,
-                testTag = "history_tab_button",
-                onClick = { viewModel.selectTab(UiTab.History) }
             )
 
             // Tab 3: Info

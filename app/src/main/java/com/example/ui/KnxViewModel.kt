@@ -235,16 +235,20 @@ class KnxViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun saveConversion(l1: Int, l2: Int, l3: Int, hex: String, direction: String) {
         viewModelScope.launch {
-            // Check if last conversion in history is identical, to avoid spam
-            val newConv = KnxConversion(
-                timestamp = System.currentTimeMillis(),
-                level1 = l1,
-                level2 = l2,
-                level3 = l3,
-                hexValue = hex,
-                direction = direction
-            )
-            dao.insertConversion(newConv)
+            try {
+                // Check if last conversion in history is identical, to avoid spam
+                val newConv = KnxConversion(
+                    timestamp = System.currentTimeMillis(),
+                    level1 = l1,
+                    level2 = l2,
+                    level3 = l3,
+                    hexValue = hex,
+                    direction = direction
+                )
+                dao.insertConversion(newConv)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
@@ -260,19 +264,31 @@ class KnxViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteHistoryItem(id: Int) {
         viewModelScope.launch {
-            dao.deleteConversion(id)
+            try {
+                dao.deleteConversion(id)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun clearHistory() {
         viewModelScope.launch {
-            dao.clearAllConversions()
+            try {
+                dao.clearAllConversions()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun toggleFavorite(conversion: KnxConversion) {
         viewModelScope.launch {
-            dao.updateFavorite(conversion.id, !conversion.isFavorite)
+            try {
+                dao.updateFavorite(conversion.id, !conversion.isFavorite)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

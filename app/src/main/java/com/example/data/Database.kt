@@ -52,11 +52,24 @@ abstract class KnxDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): KnxDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    KnxDatabase::class.java,
-                    "knx_address_db"
-                ).build()
+                val instance = try {
+                    Room.databaseBuilder(
+                        context.applicationContext,
+                        KnxDatabase::class.java,
+                        "knx_address_db"
+                    ).fallbackToDestructiveMigration()
+                     .build()
+                } catch (e: Exception) {
+                    try {
+                        Room.inMemoryDatabaseBuilder(
+                            context.applicationContext,
+                            KnxDatabase::class.java
+                        ).build()
+                    } catch (ex: Exception) {
+                        // Return a dummy object if absolutely everything fails, but inMemoryBuilder should not fail
+                        throw ex
+                    }
+                }
                 INSTANCE = instance
                 instance
             }
