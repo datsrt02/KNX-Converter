@@ -20,10 +20,10 @@ class ExampleUnitTest {
     
     // Test max bounds
     assertEquals("7FFF", KnxConverter.knxToHex(15, 7, 255))
-    assertEquals("FFFF", KnxConverter.knxToHex(31, 7, 255))
+    assertEquals("7FFF", KnxConverter.knxToHex(31, 7, 255))
     
     // Test clipping of out-of-bound inputs
-    assertEquals("FFFF", KnxConverter.knxToHex(35, 9, 300))
+    assertEquals("7FFF", KnxConverter.knxToHex(35, 9, 300))
   }
 
   @Test

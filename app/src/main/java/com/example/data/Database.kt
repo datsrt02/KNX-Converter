@@ -82,7 +82,7 @@ object KnxConverter {
      * Converts a 3-level KNX group address into a 4-digit hexadecimal string.
      */
     fun knxToHex(l1: Int, l2: Int, l3: Int): String {
-        val level1 = l1.coerceIn(0, 31)
+        val level1 = l1.coerceIn(0, 15)
         val level2 = l2.coerceIn(0, 7)
         val level3 = l3.coerceIn(0, 255)
 

@@ -81,10 +81,10 @@ class KnxViewModel(application: Application) : AndroidViewModel(application) {
             // Auto convert if valid
             if (filtered.isNotEmpty()) {
                 val num = filtered.toIntOrNull() ?: 0
-                if (num in 0..31) {
+                if (num in 0..15) {
                     performKnxToHexConversion(silent = true)
                 } else {
-                    _errorMessage.value = "Level 1 must be between 0 and 31"
+                    _errorMessage.value = "Level 1 must be between 0 and 15"
                 }
             }
         }
@@ -157,8 +157,8 @@ class KnxViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
 
-        if (l1 !in 0..31 || l2 !in 0..7 || l3 !in 0..255) {
-            if (!silent) _errorMessage.value = "Invalid KNX values. L1: 0-31, L2: 0-7, L3: 0-255."
+        if (l1 !in 0..15 || l2 !in 0..7 || l3 !in 0..255) {
+            if (!silent) _errorMessage.value = "Invalid KNX values. L1: 0-15, L2: 0-7, L3: 0-255."
             return
         }
 
@@ -207,7 +207,7 @@ class KnxViewModel(application: Application) : AndroidViewModel(application) {
         val l2 = _level2.value.toIntOrNull() ?: 0
         val l3 = _level3.value.toIntOrNull() ?: 0
 
-        val highByte = ((l1.coerceIn(0, 31) shl 3) or l2.coerceIn(0, 7))
+        val highByte = ((l1.coerceIn(0, 15) shl 3) or l2.coerceIn(0, 7))
         val lowByte = l3.coerceIn(0, 255)
 
         val part1Hex = "%02X".format(highByte)
